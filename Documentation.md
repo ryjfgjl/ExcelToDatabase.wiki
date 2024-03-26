@@ -42,7 +42,7 @@
 
 ## Where to get it
 
-  Download[Download](https://sourceforge.net/projects/exceltodatabase/files/latest/download)
+   [Download](https://sourceforge.net/projects/exceltodatabase/files/latest/download)
     
 ## Usage
 
