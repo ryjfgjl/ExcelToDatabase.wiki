@@ -1,4 +1,120 @@
-# ExcelToDatabase: Automatically convert excel to database
+# ExcelToDatabase New Database Connection Guide
+## Getting Help
+Email: [ryjfgjl.zhang@gmail.com](mailto:ryjfgjl.zhang@gmail.com)
+Email1: [ryjfgjl@qq.com](mailto:ryjfgjl@qq.com)
+WeChat: ryjfgjl
+## Create a New MySQL Connection
+The tool uses TCP/IP protocol for database connection, similar to the connection method used by Navicat and other database tools. If you have other database tools installed, you can refer to their database connection information for filling in.
+Server: Enter the server address where the MySQL database is installed.
+For a local database connection, you can enter localhost, 127.0.0.1, or your computer's IP address.
+For a remote database connection, enter the server's IP address.
+
+Port: Enter the MySQL port number. The default port number is 3306. If you used a custom port number during installation, please enter that instead.
+Username: Enter the username that is allowed to connect to the MySQL database and has the necessary permissions to use the tool (e.g., for CRUD operations).
+Password: Enter the corresponding password for the username provided. If the connection fails, double-check that the password is correct.
+Database: Enter the name of the database where you want to import data.
+Step 1: Fill in the necessary connection information and click "Test Connection".
+Step 2: After a successful connection prompt, provide a connection name, select the database you want to import, and click "OK".
+Common Issues:
+ERROR 1045: Access denied for user 'root'@'localhost' (using password: YES)
+
+Password mismatch: Double-check the password and re-enter it.
+
+Host is not allowed to connect to this MySQL server
+
+When connecting to a remote database, ensure that the remote database allows remote connections. Refer to [Host is not allowed to connect to this MySQL server](https://blog.csdn.net/weixin_43989637/article/details/112009123) for details.
+
+## Create a New Oracle Connection
+The tool's connection method is consistent with Navicat, PL/SQL Developer, and other database tools. If you have other database tools installed, you can refer to their database connection information for filling in.
+Note:
+The tool directory should not contain Chinese characters, or else the connection may fail.
+Avoid using superusers like SYSDBA or SYSTEM for connection. Imported tables will be under the connected user.
+
+Server Name: Enter the server address where the Oracle database is installed.
+For a local database connection, you can enter LOCALHOST, 127.0.0.1, or your computer's IP address.
+For a remote database connection, enter the server's IP address.
+
+Port: Enter the Oracle port number. The default port number is 1521. If you used a custom port number during installation, please enter that instead.
+Service Name/SID: Enter the service name or SID.
+Username: Enter the username that is allowed to connect to the Oracle database and has the necessary permissions to use the tool (e.g., for CRUD operations).
+Password: Enter the corresponding password for the username provided. If the connection fails, double-check that the password is correct.
+Step 1: Fill in the necessary connection information and click "Test Connection".
+Step 2: After a successful connection prompt, provide a connection name and click "OK". Common Issues:
+DPI-1047: Cannot locate a 64-bit Oracle Client library
+
+The tool directory should not contain Chinese characters. Move the tool to a directory with English characters and try again.
+
+Create a New SQL Server Connection
+The tool supports both Windows authentication and SQL Server authentication. The method of filling in the information differs between the two. You can refer to SQL Server Management Studio or Navicat for database connection details.
+Windows Authentication:
+Server Name: You can enter the computer's hostname, localhost, 127.0.0.1, or the computer's IP address.
+Username: Defaults to the computer's hostname\username when logged in.
+Password: Leave blank by default.
+Database: Enter the name of the database you want to import into.
+Schema: The default schema is dbo. If you want to import into a different schema, enter its name.
+Step 1: Click "Test Connection" directly.
+Step 2: Select the database and schema you want to import data into, fill in the connection name, and click "OK".
+SQL Server Authentication
+To connect using SQL Server Authentication, ensure that mixed mode authentication is specified during the database installation; otherwise, the connection will fail.
+Server: Enter the server address where the SQL Server database is installed.
+For a local database connection, you can enter the computer's hostname, localhost, 127.0.0.1, or your computer's IP address.
+For a remote database connection, enter the server's IP address.
+
+Username: Enter the username that is allowed to connect to the SQL Server database and has the necessary permissions to use the tool (e.g., for CRUD operations).
+Password: Enter the corresponding password for the username provided. If the connection fails, double-check that the password is correct.
+Database: Enter the name of the database you want to connect to.
+Schema: The default schema is dbo. If you want to connect to a different schema, enter its name.
+SQL Server Management Studio with SQL Server Authentication is depicted in the following image:
+Step 1: Choose SQL Server Authentication for authentication, enter the connection information, and click "Test Connection".
+Step 2: Select the database and schema you want to connect to, enter the connection name, and click "OK".
+ODBC Driver: In the advanced options interface under ODBC Driver, the installed ODBC drivers on your computer are listed. The tool automatically selects the highest version for connection. If this option is empty, it means there are no available ODBC drivers on your computer, and you need to install them before connecting. If the ODBC driver version is too low, it might also cause connection issues. Download and install the latest ODBC driver and then restart the tool to try again. [Download Microsoft ODBC Driver 18 for SQL Server (x64)](https://go.microsoft.com/fwlink/?linkid=2242886)
+New PostgreSQL Connection
+The tool's method of connecting to PostgreSQL is similar to that of Navicat and other database tools. If you have other database tools installed, you can refer to their database connection information for guidance.
+Server: Enter the server address where PostgreSQL is installed.
+For a local database connection, you can use localhost, 127.0.0.1, or your computer's IP address.
+For a remote database connection, enter the server's IP address.
+
+Port: Enter the PostgreSQL port number. The default port number is 5432. If you customized a different port during installation, please provide that port number.
+Username: Enter the username allowed to connect to the PostgreSQL database, with appropriate permissions for tool usage (e.g., CRUD operations).
+Password: Enter the corresponding password for the provided username. If the connection fails, double-check the correctness of the password.
+Database: Enter the name of the existing database you want to connect to.
+Schema: The default schema is 'public'. If you want to connect to a different schema, enter its name.
+Step 1: Enter the database connection information and click "Test Connection".
+Step 2: Choose the schema you want to import, enter the connection name, and click "OK".
+Common Issues:
+If you encounter the error "utf-8' codec can't decode byte 0xd6 in position 62: invalidcontinuation byte", please double-check the correctness of the connection information.
+
+New Access Connection
+To create a new Access connection, follow these steps:
+Select an Access database file. If you don't have one, create a new file first.
+
+Once selected, click "Start". If you see the message "Database connected, starting import", it indicates that the database connection was successful.
+If you encounter an error indicating that the driver program is not found, you need to [download and install the ODBC driver program](https://www.microsoft.com/zh-cn/download/details.aspx?id=13255).
+If you see an error stating that the file is being used by another program, please close the Access file before importing.
+If you encounter an error stating that the tool's path cannot contain Chinese characters, move the tool to a path that does not include Chinese characters and try again.
+
+New SQLite Connection
+To establish a new SQLite connection, follow these steps:
+Choose an existing SQLite database file. If you don't have one, you can create a new file or input a filename for the tool to automatically create.
+
+The SQLite database does not require installation; you only need to provide a file.
+
+New Hive Connection
+The tool's method of connecting to Hive databases is consistent with database tools like Datagrip. If you have other database tools installed, you can refer to their database connection information for guidance.
+Server: Enter the server address where the Hive database is installed. If it's on your local computer, you can use "localhost" or "127.0.0.1". If it's on a remote server, enter the server's IP address.
+Port: Input the Hive port number. The default port number is 10000. If a custom port number was used during installation, input that instead.
+Username: Provide the username permitted to connect to the Hive database. Ensure this user has the necessary permissions for tool usage, such as CRUD operations.
+Password: Enter the corresponding password for the provided username. If you encounter connection errors, verify the accuracy of the password.
+Database: Specify the name of the existing database you want to connect to.
+
+Advanced Options: By default, data import uses the "insert into" statement, suitable for smaller files. For larger datasets, it's recommended to use the "load" write method. When using "load" write, you need to input the server information where Hive is installed in the advanced options interface. Additionally, for the first use, you'll need to log in to the server using WinSCP and save the session.
+New DM Connection
+The tool's connection method with DM Management Tool is consistent. You can refer to its database connection information for guidance.
+Server: Enter the server address where the DM database is installed. Use "LOCALHOST" or "127.0.0.1" for local installations or the server's IP address for remote installations.
+Port: Input the port number for DM. The default port number is 5236. If a custom port was used during installation, input that instead.
+Username: Provide the username permitted to connect to the DM database. Ensure this user has the necessary permissions for tool usage, such as CRUD operations.
+Password: Enter the corresponding password for the provided username. If you encounter connection errors, verify the accuracy of the password.
+Schema: Specify the schema where you want to import the data.# ExcelToDatabase: Automatically convert excel to database
 <img width="959" alt="首页" src="https://github.com/ryjfgjl/ExcelToDatabase/assets/39375647/b7f15080-d4ed-42c4-b9e7-047bcf0c4ed9">
 
 
